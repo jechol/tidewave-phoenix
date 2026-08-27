@@ -160,6 +160,14 @@ config :tidewave, vision_mode_only: true
 This mode removes server-side runtime, database, log, source, and design canvas tools from both
 discovery and dispatch. The full tool set remains the default.
 
+Release builds do not run Mix, so an explicitly configured remote runtime also needs:
+
+```elixir
+config :tidewave,
+  start_without_mix: true,
+  project_name: "my_app"
+```
+
 You may configure the `Tidewave` plug using the following syntax:
 
 ```elixir
