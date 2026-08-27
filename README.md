@@ -151,6 +151,15 @@ If you have enabled Content-Security-Policy, Tidewave will automatically enable 
 
 ## Configuration
 
+To expose only `browser_eval` for a Vision mode workflow, configure Tidewave before it starts:
+
+```elixir
+config :tidewave, vision_mode_only: true
+```
+
+This mode removes server-side runtime, database, log, source, and design canvas tools from both
+discovery and dispatch. The full tool set remains the default.
+
 You may configure the `Tidewave` plug using the following syntax:
 
 ```elixir

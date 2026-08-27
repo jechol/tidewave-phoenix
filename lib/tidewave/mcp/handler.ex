@@ -10,18 +10,28 @@ defmodule Tidewave.MCP.Handler do
 
   ## Tool management functions
 
-  defp raw_tools do
-    [
-      Tools.Logs.tools(),
-      Tools.Source.tools(),
-      Tools.Eval.tools(),
-      Tools.Ecto.tools()
-    ]
-    |> List.flatten()
+  @doc false
+  def raw_tools(vision_mode_only? \\ Application.get_env(:tidewave, :vision_mode_only, false)) do
+    if vision_mode_only? do
+      []
+    else
+      [
+        Tools.Logs.tools(),
+        Tools.Source.tools(),
+        Tools.Eval.tools(),
+        Tools.Ecto.tools()
+      ]
+      |> List.flatten()
+    end
   end
 
-  defp browser_tools do
-    Tools.Browser.tools() ++ Tools.DesignCanvas.tools()
+  @doc false
+  def browser_tools(vision_mode_only? \\ Application.get_env(:tidewave, :vision_mode_only, false)) do
+    if vision_mode_only? do
+      Tools.Browser.tools()
+    else
+      Tools.Browser.tools() ++ Tools.DesignCanvas.tools()
+    end
   end
 
   defp dispatch_map(tools) do

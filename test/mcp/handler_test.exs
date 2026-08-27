@@ -14,6 +14,20 @@ defmodule Tidewave.MCP.HandlerTest do
     end
   end
 
+  test "vision mode only exposes browser_eval" do
+    assert Handler.raw_tools(true) == []
+    assert Enum.map(Handler.browser_tools(true), & &1.name) == ["browser_eval"]
+
+    full_tool_names =
+      (Handler.raw_tools(false) ++ Handler.browser_tools(false))
+      |> Enum.map(& &1.name)
+
+    assert "project_eval" in full_tool_names
+    assert "execute_sql_query" in full_tool_names
+    assert "get_logs" in full_tool_names
+    assert "create_design_canvas" in full_tool_names
+  end
+
   describe "handle_message/3" do
     test "handles a decoded message without a transport" do
       message = %{
